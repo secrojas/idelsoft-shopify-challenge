@@ -1,0 +1,27 @@
+"A datetime string with format `Y-m-d H:i:s`, e.g. `2018-05-23 13:43:32`."
+scalar DateTime @scalar(class: "Nuwave\\Lighthouse\\Schema\\Types\\Scalars\\DateTime")
+
+type Product {
+    id: ID!
+    shopify_id: String!
+    title: String!
+    description: String
+    price: Float!
+    image_url: String
+    inventory_quantity: Int!
+    created_at: DateTime!
+    updated_at: DateTime!
+}
+
+type SyncResult {
+    count: Int!
+    message: String!
+}
+
+type Query {
+    products: [Product!]! @field(resolver: "App\\GraphQL\\Queries\\Products")
+}
+
+type Mutation {
+    syncProducts: SyncResult! @field(resolver: "App\\GraphQL\\Mutations\\SyncProducts")
+}
